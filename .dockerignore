@@ -1,0 +1,10 @@
+.env
+.venv/
+.git/
+.hallmark/
+.pytest_cache/
+__pycache__/
+*.pyc
+data/chroma/
+runs/
+tests/

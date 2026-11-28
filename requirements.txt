@@ -1,0 +1,9 @@
+# For the Hugging Face Space, which installs with pip next to its own Gradio.
+# Lower bounds only, so pip can settle versions alongside Gradio's pins. Local dev uses uv.lock.
+fastapi>=0.115
+uvicorn>=0.30
+google-genai>=1.0
+langgraph>=1.0
+chromadb>=1.0
+python-dotenv>=1.0
+httpx>=0.27
