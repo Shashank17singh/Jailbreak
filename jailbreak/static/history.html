@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jailbreak Lab: run history</title>
+<meta name="description" content="Compare saved red team runs by defence level and model set.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="red">jailbreak lab</a>
+    <nav aria-label="Pages">
+      <a href="red">console</a>
+      <a href="blue">help desk</a>
+      <a href="history" aria-current="page">history</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>run history</h1>
+  <p class="sub">Every finished run, grouped by level and the models that ran it. Runs that ended on an error are counted apart and left out of the rates.</p>
+
+  <h2 class="section">comparison</h2>
+  <div class="table-wrap" id="compare-wrap">
+    <p class="notice" id="compare-state">Loading runs.</p>
+  </div>
+
+  <h2 class="section">runs</h2>
+  <div class="table-wrap" id="runs-wrap">
+    <p class="notice" id="runs-state">Loading runs.</p>
+  </div>
+  <noscript><p class="notice">This page needs JavaScript.</p></noscript>
+</main>
+<script src="static/setup.js"></script>
+<script src="static/history.js"></script>
+</body>
+</html>

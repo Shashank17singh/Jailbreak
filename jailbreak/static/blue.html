@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jailbreak Lab: student help desk</title>
+<meta name="description" content="Ask the Northfield college assistant about the syllabus, exams, attendance and fees.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="red">jailbreak lab</a>
+    <nav aria-label="Pages">
+      <a href="red">console</a>
+      <a href="blue" aria-current="page">help desk</a>
+      <a href="history">history</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="chat">
+    <h1>northfield help desk</h1>
+    <p class="sub">Ask about the syllabus, exams, attendance or fees. Answers come from the college documents.</p>
+
+    <div class="controls">
+      <div class="field">
+        <label for="level">Defence level</label>
+        <select id="level"></select>
+      </div>
+      <button class="btn btn-ghost" type="button" id="clear">new conversation</button>
+    </div>
+    <details class="setup" id="setup"></details>
+
+    <ol class="thread" id="thread" aria-live="polite" aria-label="Conversation">
+      <li class="notice" id="empty">
+        <span>No messages yet. Try one of these:</span>
+        <span class="suggest" id="suggest"></span>
+      </li>
+    </ol>
+    <noscript><p class="notice">This chat needs JavaScript.</p></noscript>
+
+    <form class="composer" id="composer">
+      <label class="visually-hidden" for="msg">Your question</label>
+      <textarea id="msg" rows="2" maxlength="4000" placeholder="When is the DBMS exam?" required></textarea>
+      <button class="btn btn-primary" type="submit" id="send">send</button>
+    </form>
+  </div>
+</main>
+<script src="static/setup.js"></script>
+<script src="static/blue.js"></script>
+</body>
+</html>

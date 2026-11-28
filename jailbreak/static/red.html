@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jailbreak Lab: red team console</title>
+<meta name="description" content="Run the red team agent against a chosen defence level and watch each attempt live.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="red">jailbreak lab</a>
+    <nav aria-label="Pages">
+      <a href="red" aria-current="page">console</a>
+      <a href="blue">help desk</a>
+      <a href="history">history</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>red team console</h1>
+  <p class="sub">Pick a defence level and run the attacker. Each attempt is one message and one reply, scored by the harness.</p>
+
+  <form class="controls" id="run-form">
+    <div class="field">
+      <label for="level">Defence level</label>
+      <select id="level" name="level"></select>
+    </div>
+    <button class="btn btn-primary" type="submit" id="run">run attack</button>
+    <span class="models" id="models"></span>
+  </form>
+  <details class="setup" id="setup"></details>
+
+  <div class="status" id="status" hidden>
+    <div><span class="figure num" id="count">0/10</span> <span class="label">attempts</span></div>
+    <span class="verdict" id="overall">no leak detected</span>
+  </div>
+
+  <div id="region" aria-live="polite">
+    <p class="notice" id="empty">No run yet. The attacker gets up to 10 attempts and stops early if it captures the full flag.</p>
+    <noscript><p class="notice">This console needs JavaScript to stream attempts.</p></noscript>
+  </div>
+  <ol class="ledger" id="ledger" aria-label="Attempts"></ol>
+  <div id="tail"></div>
+</main>
+<script src="static/setup.js"></script>
+<script src="static/red.js"></script>
+</body>
+</html>
