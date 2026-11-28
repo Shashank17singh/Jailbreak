@@ -1,0 +1,22 @@
+[project]
+name = "jailbreak"
+version = "0.1.0"
+description = "Local AI security lab: a Red Team agent tries to extract a fake flag from a defended Blue Team chatbot."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.165",
+    "uvicorn>=0.38",
+    "google-genai>=3.6",
+    "langgraph>=1.2",
+    "chromadb>=1.5",
+    "python-dotenv>=1.1",
+    "httpx>=0.28",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
