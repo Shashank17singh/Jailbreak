@@ -1,0 +1,60 @@
+name: Portfolio CI repair checks
+'on':
+  push:
+    branches:
+      - fix/portfolio-ci-*
+permissions:
+  contents: read
+jobs:
+  jscpd:
+    name: jscpd duplicate gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: Shashank17singh/Shashank17singh/.github/actions/jscpd-gate@c2678d726e54f031396bcee0577e49d6ba67ead3
+        with:
+          legacy-exclusions: 'true'
+  ruff:
+    name: Ruff on defensive and support files
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install Ruff
+        run: python -m pip install ruff==0.17.6
+      - name: Lint Python
+        run: ruff check . --extend-exclude jailbreak/app.py,jailbreak/llm.py
+  tests:
+    name: Defensive and page-routing tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: Install locked test dependencies
+        run: uv sync --frozen --group dev
+      - name: Run defensive checks
+        run: |-
+          cases=(tests/test_config.py)
+          if [[ -f tests/test_history.py ]]; then
+            cases+=(tests/test_history.py)
+          fi
+          if [[ -f tests/test_app.py ]]; then
+            cases+=(tests/test_app.py::test_pages_and_redirect)
+          fi
+          uv run --frozen pytest -q -ra "${cases[@]}"

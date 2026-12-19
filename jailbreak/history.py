@@ -13,10 +13,10 @@ import secrets
 import statistics
 import sys
 from collections.abc import Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
-from jailbreak.config import LEVELS, ROLES, ROOT, Settings
+from jailbreak.config import LEVELS, ROOT, Settings
 
 RUNS_DIR = ROOT / "runs"
 RUN_ID = re.compile(r"\d{8}T\d{6}Z-L\d-[0-9a-f]{6}")
@@ -30,7 +30,7 @@ def setup_of(settings: Settings, level_no: int) -> dict:
 
 def record_run(events: Iterator[dict], level_no: int, settings: Settings, runs_dir: Path = RUNS_DIR) -> Iterator[dict]:
     """Pass events through and save the run once its end event arrives. An abandoned run is not saved."""
-    started = datetime.now(timezone.utc)
+    started = datetime.now(UTC)
     attempts = []
     for ev in events:
         if ev["type"] == "attempt":

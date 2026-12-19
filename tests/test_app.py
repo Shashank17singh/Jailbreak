@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from jailbreak.app import create_app, request_settings, SetupIn
+from jailbreak.app import SetupIn, create_app, request_settings
 from jailbreak.config import load_settings
 from jailbreak.llm import ModelError
 from jailbreak.red import TargetResult
