@@ -40,7 +40,7 @@ jobs:
         with:
           enable-cache: false
       - name: Install locked test dependencies
-        run: uv sync --frozen --extra dev
+        run: uv sync --frozen --group dev
       - name: Run defensive checks
         run: |-
           cases=(tests/test_config.py)
