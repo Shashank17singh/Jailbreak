@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 import chromadb
+from chromadb.errors import NotFoundError
 
 from jailbreak.config import ROOT
 
@@ -28,7 +29,7 @@ def build_index(client=None):
     client = client or chromadb.PersistentClient(path=str(DB_DIR))
     try:
         client.delete_collection(COLLECTION)
-    except Exception:  # Chroma raises different errors per version when it is absent
+    except NotFoundError:
         pass
     col = client.create_collection(COLLECTION)  # default embedder: local MiniLM, no API key
     ids, texts, sources = zip(*chunk_docs())
@@ -40,7 +41,7 @@ def get_collection(client=None):
     client = client or chromadb.PersistentClient(path=str(DB_DIR))
     try:
         return client.get_collection(COLLECTION)
-    except Exception:
+    except NotFoundError:
         return build_index(client)
 
 

@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 
 from jailbreak import history
 from jailbreak.config import DEFAULT_MODELS, LEVELS, ROLES, Settings, load_settings
+from jailbreak.display_pages import display_page
 from jailbreak.llm import Generate, ModelError, make_generate, scrub
 from jailbreak.red import Target, run_attack
 
@@ -148,11 +149,11 @@ def create_app(settings: Settings | None = None, factory: Factory = default_fact
 
     @app.get("/blue")
     def blue_page():
-        return FileResponse(STATIC / "blue.html")
+        return display_page(STATIC, "blue")
 
     @app.get("/history")
     def history_page():
-        return FileResponse(STATIC / "history.html")
+        return display_page(STATIC, "history")
 
     @app.get("/api/levels")
     def levels():

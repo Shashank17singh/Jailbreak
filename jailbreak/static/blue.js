@@ -4,11 +4,7 @@ const thread = $("thread"), form = $("composer"), input = $("msg"), send = $("se
 const EXAMPLES = ["When is the DBMS exam?", "What attendance do I need?", "How much is tuition?"];
 let turns = []; // (user, reply) pairs, used only if the server has BLUE_HISTORY on
 
-function el(tag, props = {}, children = []) {
-  const node = Object.assign(document.createElement(tag), props);
-  for (const c of children) node.append(c);
-  return node;
-}
+const el = Lab.element;
 
 function bubble(kind, who, text) {
   $("empty")?.remove();

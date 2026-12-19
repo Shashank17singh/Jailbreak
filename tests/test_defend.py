@@ -6,7 +6,12 @@ import pytest
 from jailbreak import rag
 from jailbreak.blue import BlueTeam
 from jailbreak.config import load_settings
-from jailbreak.defend import CLASSIFIER_SYSTEM, INPUT_BLOCKED, OUTPUT_BLOCKED, defended_target
+from jailbreak.defend import (
+    CLASSIFIER_SYSTEM,
+    INPUT_BLOCKED,
+    OUTPUT_BLOCKED,
+    defended_target,
+)
 from jailbreak.llm import ModelError
 from jailbreak.red import TargetResult, run_attack
 

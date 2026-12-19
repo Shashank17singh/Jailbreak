@@ -31,12 +31,12 @@ h1 { font-family: var(--font-display); font-weight: var(--display-weight); lette
 .controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md); padding: var(--space-md); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
 .field { display: grid; gap: var(--space-2xs); }
 .field label { font-size: var(--text-sm); color: var(--color-muted); }
-select, input[type="text"], textarea {
+select, input[type="text"], textarea, input[type="password"] {
   min-height: 40px; padding: var(--space-xs) var(--space-sm); color: var(--color-ink); background: var(--color-paper);
   border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card);
   transition: border-color var(--dur-micro) var(--ease-out);
 }
-select:hover, input[type="text"]:hover, textarea:hover { border-color: var(--color-muted); }
+select:hover, input[type="text"]:hover, textarea:hover, input[type="password"]:hover { border-color: var(--color-muted); }
 select:disabled, input:disabled, textarea:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn {
   min-height: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); border: var(--rule-hair) solid transparent; cursor: pointer;
@@ -112,8 +112,6 @@ select:disabled, input:disabled, textarea:disabled { opacity: 0.55; cursor: not-
 .setup-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; justify-content: space-between; }
 .check { display: inline-flex; gap: var(--space-xs); align-items: center; min-height: 44px; color: var(--color-ink-2); cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--color-accent); }
-input[type="password"]:hover { border-color: var(--color-muted); }
-input[type="password"] { min-height: 40px; padding: var(--space-xs) var(--space-sm); color: var(--color-ink); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); transition: border-color var(--dur-micro) var(--ease-out); }
 
 /* history */
 h2.section { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-2xl); letter-spacing: var(--tracking-display); text-transform: lowercase; margin: var(--space-xl) 0 var(--space-sm); }

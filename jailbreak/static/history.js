@@ -1,11 +1,7 @@
 // Run history. All values go in through textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
-function el(tag, props = {}, children = []) {
-  const node = Object.assign(document.createElement(tag), props);
-  for (const c of children) node.append(c);
-  return node;
-}
+const el = Lab.element;
 
 function table(caption, heads, rows, numeric) {
   const thead = el("thead", {}, [el("tr", {}, heads.map((h, i) => el("th", { scope: "col", textContent: h, className: numeric.includes(i) ? "num" : "" })))]);

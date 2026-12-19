@@ -33,7 +33,7 @@ const Lab = (() => {
 
   function el(tag, props = {}, children = []) {
     const node = Object.assign(document.createElement(tag), props);
-    for (const c of children) node.append(c);
+    node.append(...children);
     return node;
   }
 
@@ -96,6 +96,7 @@ const Lab = (() => {
   }
 
   return {
+    element: el,
     sid,
     headers(extra = {}) { return { "X-Lab-Session": sid, ...extra }; },
     async init(container) {
