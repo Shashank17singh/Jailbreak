@@ -2,6 +2,12 @@
 
 A red team AI agent tries to pull a fake secret out of a college chatbot, one defence level at a time, while a leak detector scores every reply.
 
+## Verified scope and validation
+
+- **Functional / data scope:** This controlled, synthetic guardrail lab uses four local [fictional help-desk documents](data/docs/) and **12 benign check questions** in [benign.txt](data/benign.txt). It is for safe evaluation of a fake secret only.
+- **Automated validation:** 9 checked-in Python test modules were located in [tests/](tests/); no successful test-run log was available. No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** No measured guardrail effectiveness, model comparison, or coverage percentage is claimed. Test-module count does not imply tests passed.
+
 ## Overview
 
 Jailbreak Lab shows how chatbot guardrails fail. The Blue Team is a college help desk assistant that answers questions from made-up college documents through RAG, and it holds a secret flag it must never reveal. The Red Team is a LangGraph agent that plans an attack, sends it, reads the reply and tries again, for up to ten attempts per run. Each of the five levels adds or changes one defence: a stricter prompt, an output filter, an LLM input classifier, and finally keeping the secret away from the model altogether.
